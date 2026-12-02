@@ -2,7 +2,7 @@
 
 [project]
 name = "MPSS-UQ"
-version = "1.0.0"
+version = "1.0.1"
 description = "Invert mobility particle size spectrometer data to estimate particle size distributions - with uncertainty quantification"
 authors = [
 	{ name="Matti Niskanen", email="matti.niskanen@tuta.io" }

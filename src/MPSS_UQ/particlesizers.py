@@ -70,12 +70,14 @@ class MobilityParticleSizeSpectrometer:
             try:
                 inlets = np.array(inlets, dtype=float)
                 if inlets.ndim != 2 or inlets.shape[1] != 2:
-                    raise ValueError("`inlets` must be a list of [flow, length] pairs.")
+                    raise ValueError("`inlets` must be a list of [length, flow] pairs.")
             except:
                 raise ValueError("Invalid `inlets` format. Make sure the number of lengths and " + 
                                  "flow rates is the same.")
             self.inlet_lengths = inlets[:, 0]
             self.inlet_flows = inlets[:, 1]
+            # Convert flows from lpm to m3/s
+            self.inlet_flows *= lpm_to_m3s
         
         # Sign of center electrode voltage compared to the outer electrode.
         self.center_voltage_sign = properties['center_voltage_sign']
@@ -331,7 +333,7 @@ class MobilityParticleSizeSpectrometer:
         
         D = particle_diffusivity(self.d_m, self.temperature, self.pressure)
         
-        mu = (self.inlet_lengths[:, None] * D[None, :]) / self.Qa
+        mu = (self.inlet_lengths[:, None] * D[None, :]) / self.inlet_flows[:, None]
         
         P_small = 1.0 - 5.5 * np.power(mu, 2.0/3.0) + 3.77 * mu
         P_large = (0.819  * np.exp(-11.5 * mu)
