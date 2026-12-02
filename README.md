@@ -9,7 +9,7 @@ A key feature of MPSS-UQ is the ability to **propagate the uncertainty in the bi
 
 MPSS-UQ is described in detail in the accompanying paper:
 
-> Niskanen, M., Ursin, A., Ylisirniö, A., and Lehtinen, K. E. J.: Quantifying charger-related uncertainty in electrical mobility analysis of aerosols with MPSS-UQ 1.0, submitted for review.
+> Niskanen, M., Ursin, A., Ylisirniö, A., and Lehtinen, K. E. J. (2026). [Quantifying charger-related uncertainty in electrical mobility analysis of aerosols with MPSS-UQ 1.0](https://doi.org/10.5194/gmd-19-10735-2026). *Geoscientific Model Development*, 19, 10735–10761.
 
 ## Features
 
