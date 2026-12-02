@@ -658,7 +658,7 @@ def invert_dataset(
         sortable.sort(
             key=lambda x: (
                 int(round(x[1].temperature / 2.0) * 2),       # 2 K buckets
-                int(round(x[1].pressure * 1e2 / 25.0) * 25),  # 25 Pa buckets
+                int(round(x[1].pressure / 25.0) * 25),  # 25 Pa buckets
             )
         )
     else:
